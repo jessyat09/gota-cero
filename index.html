@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ff">
+  <title>Gota-Cero | Agua escolar</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <section class="login-screen" id="login-screen">
+    <div class="login-card">
+      <a class="brand login-brand" href="#"><span class="brand-icon">滴</span><span>gota<span class="brand-light">-cero</span><small>AGUA ESCOLAR</small></span></a>
+      <span class="eyebrow login-kicker">CBTis 166 · MONITOREO ESCOLAR</span>
+      <h1>¡Hola, Apixqui!</h1><p class="login-subtitle">Inicia sesión para cuidar cada gota.</p>
+      <form id="login-form" class="login-form"><label for="login-username">Usuario</label><input id="login-username" name="username" autocomplete="username" placeholder="Escribe tu usuario" required><label for="login-password">Contraseña</label><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Escribe tu contraseña" required><p class="login-error" id="login-error" role="alert"></p><button class="primary-button login-submit" type="submit">Iniciar sesión <span>→</span></button></form>
+      <div class="demo-access"><strong>Acceso según perfil</strong><p>Los permisos se asignan automáticamente a tu cuenta.</p><p>Estudiantes: consultar cisternas y fugas; reportar con evidencia.</p><p>Administración y dirección: gestión completa.</p></div>
+      <small class="login-note">Prototipo escolar · Las claves de prueba se encuentran en LEEME_RENDER.txt; distribúyelas solo a cada responsable.</small>
+    </div>
+  </section>
+  <aside class="sidebar">
+    <a class="brand" href="#inicio" aria-label="Gota-Cero, inicio"><span class="brand-icon">滴</span><span>gota<span class="brand-light">-cero</span><small>AGUA ESCOLAR</small></span></a>
+    <div class="school-tag">CBTis 166 <span>•</span> 5° A y B</div>
+    <nav aria-label="Navegación principal">
+      <a class="nav-link active" href="#inicio"><span>▦</span> Resumen</a>
+      <a class="nav-link" href="#cisternas"><span>◉</span> Cisternas</a>
+      <a class="nav-link" href="#consumo"><span>↗</span> Consumo</a>
+      <a class="nav-link" href="#fugas"><span>♧</span> Reportar fuga</a>
+      <a class="nav-link" href="#historial"><span>▤</span> Historial</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="tip-icon">✦</div><strong>Cada gota cuenta</strong><p>Pequeñas acciones pueden hacer una gran diferencia.</p><a href="#ahorro">Ver consejos →</a></div>
+    <div class="profile"><div class="avatar" id="profile-avatar">GC</div><div><strong id="profile-name">Usuario</strong><small id="profile-role">Rol</small></div><button class="logout-button" id="logout-button" title="Cerrar sesión" aria-label="Cerrar sesión">↪</button><span class="online-dot"></span></div>
+  </aside>
+
+  <main class="main" id="inicio">
+    <header class="topbar"><div><span class="eyebrow">MONITOREO ESCOLAR</span><h1>Hola, equipo <span class="wave">✳</span></h1><p class="subhead">Así va el agua de nuestra escuela hoy.</p></div><div class="top-actions"><span class="date-pill" id="today-date">● Hoy</span><button class="icon-button" aria-label="Notificaciones">♧<i></i></button><div class="avatar small-avatar">MA</div></div></header>
+
+    <section class="alert-banner"><span class="alert-symbol">!</span><div><strong>Una cisterna necesita atención</strong><p>El nivel de la cisterna Norte está por debajo del 30%.</p></div><a href="#cisternas">Revisar cisternas <span>→</span></a></section>
+
+    <section class="stats-grid" aria-label="Indicadores principales">
+      <article class="stat-card lilac"><div class="stat-heading"><span>Consumo de hoy</span><span class="stat-icon">↗</span></div><div class="stat-value"><strong id="today-consumption">8,460</strong><span>litros</span></div><div class="stat-foot"><span class="trend down">↓ 8%</span> vs. promedio diario</div><div class="sparkline purple-line"><svg viewBox="0 0 180 38" preserveAspectRatio="none"><path d="M0 29 C18 25 18 30 35 21 S57 26 73 17 S95 25 112 13 S135 19 148 9 S165 13 180 3"/></svg></div></article>
+      <article class="stat-card blue"><div class="stat-heading"><span>Agua disponible</span><span class="stat-icon">◉</span></div><div class="stat-value"><strong>68</strong><span>% capacidad</span></div><div class="stat-foot">En <b>2 cisternas</b> registradas</div><div class="sparkline blue-line"><svg viewBox="0 0 180 38" preserveAspectRatio="none"><path d="M0 28 C16 17 27 25 40 20 S60 10 76 17 S96 15 111 9 S129 17 147 8 S165 11 180 3"/></svg></div></article>
+      <article class="stat-card pink"><div class="stat-heading"><span>Consumo por alumno</span><span class="stat-icon">♙</span></div><div class="stat-value"><strong id="per-student">6.4</strong><span>litros / día</span></div><div class="stat-foot">Referencia: <b>1,320 personas</b></div><div class="sparkline pink-line"><svg viewBox="0 0 180 38" preserveAspectRatio="none"><path d="M0 7 C18 12 20 6 39 18 S59 13 74 24 S95 18 111 22 S129 12 146 22 S165 16 180 29"/></svg></div></article>
+      <article class="stat-card peach"><div class="stat-heading"><span>Fugas pendientes</span><span class="stat-icon">⌁</span></div><div class="stat-value"><strong id="leak-count">3</strong><span>reportes</span></div><div class="stat-foot"><span class="urgent">1 prioridad alta</span> por atender</div><div class="sparkline peach-line"><svg viewBox="0 0 180 38" preserveAspectRatio="none"><path d="M0 28 C18 28 20 15 36 21 S58 8 72 19 S94 12 111 16 S132 5 147 14 S165 7 180 4"/></svg></div></article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel chart-panel" id="consumo"><div class="panel-header"><div><span class="eyebrow">TENDENCIA</span><h2>Consumo de agua</h2><p class="muted">Litros registrados por día</p></div><select id="period-select" aria-label="Periodo de consumo"><option value="week">Esta semana</option><option value="month">Este mes</option></select></div><div class="chart-legend"><span><i class="legend-dot purple-dot"></i> Consumo</span><span><i class="legend-dash"></i> Meta diaria: 9,000 L</span></div><div class="chart-wrap"><div class="y-labels"><span>12k</span><span>9k</span><span>6k</span><span>3k</span><span>0</span></div><div class="chart" role="img" aria-label="Gráfica de consumo semanal: lunes 9200, martes 8700, miércoles 10400, jueves 8460, viernes 0 litros"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><div class="goal-line"><span>meta</span></div><div class="bars" id="bars"><div class="bar-wrap"><span class="bar-value">9,200</span><div class="bar" style="--height:76%"></div><small>Lun</small></div><div class="bar-wrap"><span class="bar-value">8,700</span><div class="bar" style="--height:72%"></div><small>Mar</small></div><div class="bar-wrap"><span class="bar-value">10,400</span><div class="bar" style="--height:86%"></div><small>Mié</small></div><div class="bar-wrap current"><span class="bar-value">8,460</span><div class="bar" style="--height:70%"></div><small>Jue</small></div><div class="bar-wrap"><span class="bar-value">—</span><div class="bar empty" style="--height:5%"></div><small>Vie</small></div><div class="bar-wrap"><span class="bar-value">—</span><div class="bar empty" style="--height:5%"></div><small>Sáb</small></div><div class="bar-wrap"><span class="bar-value">—</span><div class="bar empty" style="--height:5%"></div><small>Dom</small></div></div></div></div></section>
+
+      <section class="panel cistern-panel" id="cisternas"><div class="panel-header"><div><span class="eyebrow">DISPONIBILIDAD</span><h2>Nuestras cisternas</h2></div><button class="text-button" data-open="level-modal">＋ Registrar nivel</button></div><article class="tank-row"><div class="tank-icon blue-tank">▱</div><div class="tank-info"><strong>Cisterna principal</strong><small>Patio central · 20,000 L</small><div class="progress"><span style="width:78%"></span></div></div><div class="tank-percent"><strong>78%</strong><small>15,600 L</small></div></article><article class="tank-row low-tank"><div class="tank-icon pink-tank">▱</div><div class="tank-info"><strong>Cisterna Norte <span class="tiny-alert">Baja</span></strong><small>Edificio B · 12,000 L</small><div class="progress"><span style="width:24%"></span></div></div><div class="tank-percent"><strong>24%</strong><small>2,880 L</small></div></article><div class="supply-note"><span>↻</span><div><strong>Último suministro</strong><small>Ayuntamiento · 5 dic, 2026</small></div><button class="text-button" data-open="supply-modal">＋ Registrar</button></div></section>
+    </div>
+
+    <div class="content-grid lower-grid">
+      <section class="panel leaks-panel" id="fugas"><div class="panel-header"><div><span class="eyebrow">SEGUIMIENTO</span><h2>Fugas reportadas <span class="count-badge" id="leak-badge">3</span></h2></div><button class="primary-button" data-open="leak-modal">＋ Reportar fuga</button></div><div class="leak-list" id="leak-list"><article class="leak-row"><span class="leak-mark high-mark">!</span><div class="leak-info"><strong>Baños del edificio B</strong><small>Llave goteando · hace 25 min</small></div><span class="priority high">Alta</span><select aria-label="Estado de fuga"><option>Pendiente</option><option>En atención</option><option>Atendida</option></select></article><article class="leak-row"><span class="leak-mark medium-mark">⌁</span><div class="leak-info"><strong>Jardín de entrada</strong><small>Riego con fuga · hace 2 h</small></div><span class="priority medium">Media</span><select aria-label="Estado de fuga"><option>Pendiente</option><option>En atención</option><option>Atendida</option></select></article><article class="leak-row"><span class="leak-mark low-mark">⌁</span><div class="leak-info"><strong>Bebedero, patio</strong><small>Goteo constante · ayer</small></div><span class="priority low">Baja</span><select aria-label="Estado de fuga"><option>En atención</option><option>Pendiente</option><option>Atendida</option></select></article></div></section>
+      <section class="panel goal-panel" id="ahorro"><div class="goal-deco">✳</div><span class="eyebrow">META DE AHORRO</span><h2>Vamos por buen camino</h2><p>Reducir el consumo diario en un <strong>10%</strong> durante este ciclo.</p><div class="goal-progress-head"><span>Avance de la meta</span><strong>6% <small>/ 10%</small></strong></div><div class="goal-progress"><span style="width:60%"></span></div><div class="goal-caption"><span>¡Nos faltan solo 4 puntos!</span><span>60%</span></div></section>
+    </div>
+
+    <section class="panel quick-panel" id="historial"><div class="quick-tip"><span class="tip-icon">✦</span><div><span class="eyebrow">RECOMENDACIÓN DE HOY</span><strong>Revisa las llaves después del recreo</strong><p>Un goteo pequeño puede desperdiciar muchos litros con el tiempo.</p></div></div><button class="outline-button" data-open="consumption-modal">＋ Registrar consumo</button></section>
+    <footer>Gota-Cero · Proyecto escolar de monitoreo del consumo de agua <span>Datos de demostración · CBTis 166</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" aria-label="Cerrar">×</button><span class="eyebrow" id="modal-eyebrow">REGISTRO</span><h2 id="modal-title">Nuevo registro</h2><div id="modal-content"></div></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

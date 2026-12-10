@@ -1,0 +1,16 @@
+GOTA-CERO — LISTO PARA DESPLEGAR EN RENDER
+
+CÓMO SUBIRLO A RENDER
+1. Descomprime el ZIP y sube los archivos a un repositorio de GitHub.
+2. Entra a Render (https://dashboard.render.com) -> "New +" -> "Blueprint" (recomendado) o "Web Service":
+   - Con Blueprint: conecta tu repositorio y Render configurará todo automáticamente con `render.yaml`.
+   - Con Web Service: elige Runtime = Python 3, Build Command = `pip install -r requirements.txt` y Start Command = `python3 server.py`.
+3. Espera a que termine el deploy y abre la URL pública que te asigne Render.
+
+CUENTAS DE PRUEBA (SE CREAN AUTOMÁTICAMENTE AL ARRANCAR)
+- Estudiante: usuario `estudiante`, contraseña `agua123`
+- Administrador: usuario `admin`, contraseña `166ad`
+- Director: usuario `director`, contraseña `cbtis166dic`
+
+NOTA SOBRE EL PLAN GRATUITO DE RENDER
+En el plan gratuito el disco es efímero: si el servicio se suspende por inactividad o se vuelve a desplegar, la base SQLite y las evidencias en `data/` se reinician (las 3 cuentas se vuelven a crear automáticamente). Si más adelante agregas un Persistent Disk montado en `/var/data`, solo añade la variable de entorno `DATA_DIR=/var/data`.
