@@ -1,1 +1,1 @@
-psycopg[binary]>=3.2,<4.0
+# Sin dependencias externas; usa únicamente la biblioteca estándar de Python 3.
