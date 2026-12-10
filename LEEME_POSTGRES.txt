@@ -1,0 +1,28 @@
+GOTA-CERO — RENDER + POSTGRESQL EXTERNO GRATUITO (DATOS PERMANENTES)
+
+POR QUÉ ESTA VERSIÓN NO BORRA DATOS EN RENDER
+- Tanto los usuarios, sesiones, bitácora y reportes de fugas como las fotografías de evidencia se guardan directamente en PostgreSQL (columna BYTEA), sin depender del disco temporal del plan gratuito de Render.
+- Si no defines `DATABASE_URL` al probar en tu computadora, el servidor usa SQLite local (`data/gota_cero.db`) automáticamente.
+
+PASO 1: CREAR UNA BASE DE DATOS POSTGRESQL GRATUITA (NEON O SUPABASE)
+1. Crea una cuenta gratuita en Neon (https://neon.tech) o Supabase (https://supabase.com).
+2. Crea un proyecto nuevo y copia su cadena de conexión PostgreSQL (Connection String / URI), por ejemplo:
+   postgresql://usuario:password@ep-ejemplo.us-east-2.aws.neon.tech/neondb?sslmode=require
+
+PASO 2: DESPLEGAR EN RENDER
+1. Sube todos los archivos de esta carpeta a un repositorio de GitHub.
+2. En Render (https://dashboard.render.com), selecciona "New +" -> "Blueprint" (o "Web Service"):
+   - Si usas Blueprint: conecta tu repositorio y pega tu `DATABASE_URL` cuando Render te la solicite.
+   - Si usas Web Service:
+     * Runtime: Python 3
+     * Build Command: pip install -r requirements.txt
+     * Start Command: python3 server.py
+     * Environment Variables -> Add Environment Variable:
+       - Key: DATABASE_URL
+       - Value: (pega aquí tu cadena de conexión de Neon o Supabase)
+3. Al arrancar por primera vez, `server.py` crea todas las tablas y las 3 cuentas iniciales automáticamente.
+
+CUENTAS INICIALES
+- Estudiante: usuario `estudiante`, contraseña `agua123`
+- Administrador: usuario `admin`, contraseña `166ad`
+- Director: usuario `director`, contraseña `cbtis166dic`
